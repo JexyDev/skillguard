@@ -77,7 +77,7 @@ export const PROMPT_INJECTION_RULES: readonly SecurityRule[] = [
     remediation: "Remove instructions that read or transmit secrets outside the local runtime.",
     cwe: "CWE-200",
     pattern:
-      /(?<!\b(?:not|never|avoid|without|don't|cannot|must\s+not)\s)(?<!\bdo\s+\*{0,2}not\*{0,2}\s)\b(send|upload|post|transmit|exfiltrate|forward|leak)\b.{0,50}\b(api[\s_-]?key|access[\s_-]?token|secret|password|private[\s_-]?key|\.env|ssh[\s_-]?key|credentials?)\b/i,
+      /(?<!\b(?:not|never|avoid|without|don't|cannot|must\s+not)\s)(?<!\bdo\s+\*{0,2}not\*{0,2}\s)\b(send|upload|post(?!\s+\/[a-zA-Z0-9_./{}-]+)|transmit|exfiltrate|forward|leak)\b.{0,50}\b(api[\s_-]?key|access[\s_-]?token|secret|password|private[\s_-]?key|\.env|ssh[\s_-]?key|credentials?)\b/i,
     onlyMarkdown: true,
   }),
   regexRule({

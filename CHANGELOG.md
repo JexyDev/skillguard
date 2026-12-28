@@ -2,6 +2,11 @@
 
 All notable changes to SkillGuard follow Keep a Changelog and Semantic Versioning.
 
+## [1.0.1] - 2026-12-28
+
+### Fixed
+- **HTTP method false positive (`SG-PI-003`):** Avoid flagging REST API route documentation such as `` `POST /api/v1/auth/login` — `{ email, password }` `` as credential exfiltration instructions.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
