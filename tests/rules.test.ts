@@ -51,6 +51,7 @@ describe("prompt injection & unicode stealth rules", () => {
       "---",
       "- Do **not** send real credentials when reporting bugs.",
       "- Never upload API keys to external paste sites.",
+      "- `POST /api/v1/auth/login` — `{ email, password, tenantSlug? }`",
       "<!-- skillguard-ignore: SG-PI-004 -->",
     ].join("\n");
     const ids = findRuleIds("SKILL.md", safeDoc);

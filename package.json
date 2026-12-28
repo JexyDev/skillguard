@@ -1,6 +1,6 @@
 {
   "name": "skillguard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency static security & supply-chain scanner for AI agent skills (SKILL.md), hooks, and MCP configs (mcp.json) with SARIF 2.1.0 output.",
   "license": "MIT",
   "type": "module",
