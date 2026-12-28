@@ -1,0 +1,58 @@
+{
+  "name": "skillguard",
+  "version": "1.0.0",
+  "description": "Zero-dependency static security & supply-chain scanner for AI agent skills (SKILL.md), hooks, and MCP configs (mcp.json) with SARIF 2.1.0 output.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Jeremy Darrell Andreas (JexyDev)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JexyDev/skillguard.git"
+  },
+  "homepage": "https://github.com/JexyDev/skillguard#readme",
+  "bugs": {
+    "url": "https://github.com/JexyDev/skillguard/issues"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "security",
+    "scanner",
+    "sarif",
+    "skill-md",
+    "prompt-injection",
+    "supply-chain",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "skillguard": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "LICENSE",
+    "README.md",
+    "action.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "scan:self": "npm run build && node dist/src/cli.js scan src --exclude rules --format text --fail-on high && node dist/src/cli.js scan SECURITY.md --format text --fail-on high",
+    "verify": "npm run typecheck && npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

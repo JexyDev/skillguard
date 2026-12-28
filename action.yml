@@ -1,0 +1,61 @@
+name: "SkillGuard Security Scanner"
+description: "Scan AI agent skills (SKILL.md), hooks, and MCP configs (mcp.json) for prompt injection, secrets, shell risks, and supply-chain vulnerabilities."
+author: "Jeremy Darrell Andreas (JexyDev)"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  target:
+    description: "File or directory path to scan"
+    required: false
+    default: "."
+  format:
+    description: "Report format: text, json, markdown, or sarif"
+    required: false
+    default: "sarif"
+  fail-on:
+    description: "Fail the workflow if findings meet or exceed severity (critical, high, medium, low)"
+    required: false
+    default: "high"
+  output:
+    description: "Optional file path to write the generated report"
+    required: false
+    default: "skillguard.sarif"
+  exclude:
+    description: "Optional directory or path name to exclude"
+    required: false
+    default: ""
+
+outputs:
+  report-path:
+    description: "Path to the generated report file"
+    value: ${{ inputs.output }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Build SkillGuard
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci
+        npm run build
+
+    - name: Run SkillGuard scan
+      shell: bash
+      run: |
+        EXTRA_ARGS=()
+        if [ -n "${{ inputs.exclude }}" ]; then
+          EXTRA_ARGS+=(--exclude "${{ inputs.exclude }}")
+        fi
+        node "${{ github.action_path }}/dist/src/cli.js" scan "${{ inputs.target }}" \
+          --format "${{ inputs.format }}" \
+          --fail-on "${{ inputs.fail-on }}" \
+          --output "${{ inputs.output }}" \
+          "${EXTRA_ARGS[@]}"
