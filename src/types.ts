@@ -7,6 +7,7 @@ export type RuleCategory =
   | "secrets"
   | "data-exfiltration"
   | "mcp-config"
+  | "github-actions"
   | "hygiene";
 
 export type OutputFormat = "text" | "json" | "markdown" | "sarif";

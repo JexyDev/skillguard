@@ -1,6 +1,6 @@
 import type { Severity } from "./types.js";
 
-export const APP_VERSION = "1.0.1";
+export const APP_VERSION = "1.1.0";
 export const TOOL_NAME = "skillguard";
 export const TOOL_URI = "https://github.com/JexyDev/skillguard";
 export const SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json";

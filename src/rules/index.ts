@@ -1,5 +1,6 @@
 import type { SecurityRule } from "../types.js";
 import { DATA_EXFIL_RULES } from "./data-exfil.js";
+import { GITHUB_ACTIONS_RULES } from "./github-actions.js";
 import { HYGIENE_RULES } from "./hygiene.js";
 import { MCP_CONFIG_RULES } from "./mcp-config.js";
 import { PROMPT_INJECTION_RULES } from "./prompt-injection.js";
@@ -14,6 +15,7 @@ export const ALL_RULES: readonly SecurityRule[] = [
   ...SECRET_RULES,
   ...DATA_EXFIL_RULES,
   ...MCP_CONFIG_RULES,
+  ...GITHUB_ACTIONS_RULES,
   ...HYGIENE_RULES,
 ];
 
