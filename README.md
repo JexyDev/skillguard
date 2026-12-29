@@ -63,7 +63,7 @@ Suppress an intentionally reviewed false positive on the same or preceding line:
 chmod 777 ./local-sandbox-dir
 ```
 
-## Rule catalog (30 rules across 7 categories)
+## Rule catalog (35 rules across 8 categories)
 
 | Category | Rule IDs | Coverage |
 | :--- | :--- | :--- |
@@ -73,6 +73,7 @@ chmod 777 ./local-sandbox-dir
 | **Secrets** | `SG-SEC-001` – `SG-SEC-006` | AWS keys, OpenAI/Anthropic keys, GitHub tokens, PEM private keys, JWTs, high-entropy literals |
 | **Data Exfiltration** | `SG-EXF-001` – `SG-EXF-004` | `~/.ssh`/`~/.aws`/`/etc/shadow` access, webhook/tunnel sinks, env/file uploads, disabled TLS |
 | **MCP Config** | `SG-MCP-001` – `SG-MCP-006` | Unpinned `npx -y`, plaintext remote HTTP, hardcoded `env` secrets, broad `/` mounts, `0.0.0.0` bind, disabled TLS |
+| **GitHub Actions** | `SG-GHA-001` – `SG-GHA-005` | Unpinned third-party actions, `pull_request_target` untrusted head checkout, `run:` script injection, `write-all`, missing `permissions:` |
 | **Hygiene** | `SG-HYG-001` | Missing `name` / `description` YAML frontmatter in `SKILL.md` |
 
 ## GitHub Actions usage

@@ -2,6 +2,16 @@
 
 All notable changes to SkillGuard follow Keep a Changelog and Semantic Versioning.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+- **GitHub Actions CI/CD supply-chain rules (`SG-GHA-001`–`005`):**
+  - `SG-GHA-001` (`medium`): flags unpinned third-party GitHub Actions (not 40-char commit SHA).
+  - `SG-GHA-002` (`critical`): flags privileged `pull_request_target` workflows checking out untrusted PR head refs/SHAs.
+  - `SG-GHA-003` (`high`): flags script injection via untrusted `${{ github.event.* }}` / `${{ github.head_ref }}` expressions in `run:` steps.
+  - `SG-GHA-004` (`high`): flags overly permissive `permissions: write-all`.
+  - `SG-GHA-005` (`low`): flags workflow files omitting an explicit `permissions:` block.
+
 ## [1.0.1] - 2026-12-28
 
 ### Fixed
